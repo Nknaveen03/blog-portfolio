@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-dark-950: #09090b;
+  --color-dark-900: #0f0f13;
+  --color-dark-800: #18181b;
+  --color-dark-700: #27272a;
+
+  --color-brand-blue: #2563eb;
+  --color-brand-cyan: #06b6d4;
+  --color-brand-purple: #7c3aed;
+  --color-brand-magenta: #d946ef;
+
+  --font-sans: 'Outfit', 'Inter', sans-serif;
+
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Enable class-based dark mode in Tailwind v4 */
+@variant dark (&:where(.dark, .dark *));
+
+body {
+  @apply bg-slate-50 text-slate-900 dark:bg-dark-950 dark:text-slate-100 font-sans transition-colors duration-300 overflow-x-hidden;
+}
+
+/* Custom Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-100 dark:bg-dark-950;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-brand-purple/30 rounded-full hover:bg-brand-purple/60 transition-colors duration-300;
+}
+
+/* Reusable Glassmorphism Effects */
+.glass-panel {
+  @apply bg-white/70 dark:bg-dark-900/60 backdrop-blur-md border border-slate-200/50 dark:border-dark-700/50 shadow-lg shadow-slate-100/50 dark:shadow-black/20;
+}
+
+.glass-panel-hover {
+  @apply hover:border-brand-blue/30 dark:hover:border-brand-purple/30 hover:shadow-brand-blue/10 dark:hover:shadow-brand-purple/10 transition-all duration-300;
+}
+
+.glass-input {
+  @apply bg-slate-100/50 dark:bg-dark-800/40 border border-slate-200 dark:border-dark-700 focus:border-brand-blue dark:focus:border-brand-purple focus:ring-1 focus:ring-brand-blue dark:focus:ring-brand-purple outline-none rounded-lg px-4 py-3 text-slate-800 dark:text-slate-200 backdrop-blur-sm transition-all duration-300;
+}
+
+/* Custom Glowing Background Circles */
+.glow-orb {
+  @apply absolute rounded-full filter blur-[100px] opacity-20 dark:opacity-30 pointer-events-none mix-blend-screen animate-pulse-slow;
+}
+
+.glow-orb-blue {
+  background: radial-gradient(circle, #2563eb 0%, transparent 70%);
+}
+
+.glow-orb-purple {
+  background: radial-gradient(circle, #7c3aed 0%, transparent 70%);
+}
+
+.glow-orb-cyan {
+  background: radial-gradient(circle, #06b6d4 0%, transparent 70%);
+}
+
+/* Custom typing cursor */
+.typing-cursor::after {
+  content: '|';
+  animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Particle canvas sizing */
+#particle-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Markdown Styles for Blog Detail Rendering */
+.prose-markdown h1 {
+  @apply text-3xl font-extrabold text-slate-900 dark:text-white mt-8 mb-4 border-b border-slate-200 dark:border-dark-700 pb-2;
+}
+
+.prose-markdown h2 {
+  @apply text-2xl font-bold text-slate-900 dark:text-white mt-6 mb-3;
+}
+
+.prose-markdown h3 {
+  @apply text-xl font-semibold text-slate-900 dark:text-white mt-4 mb-2;
+}
+
+.prose-markdown p {
+  @apply text-slate-700 dark:text-slate-300 leading-relaxed mb-4 text-justify;
+}
+
+.prose-markdown ul {
+  @apply list-disc pl-6 mb-4 space-y-2 text-slate-700 dark:text-slate-300;
+}
+
+.prose-markdown ol {
+  @apply list-decimal pl-6 mb-4 space-y-2 text-slate-700 dark:text-slate-300;
+}
+
+.prose-markdown li {
+  @apply leading-relaxed;
+}
+
+.prose-markdown blockquote {
+  @apply border-l-4 border-brand-purple bg-slate-100/50 dark:bg-dark-800/40 px-4 py-3 rounded-r-lg my-6 text-slate-600 dark:text-slate-400 italic;
+}
+
+.prose-markdown pre {
+  @apply bg-slate-950 text-slate-200 p-4 rounded-xl overflow-x-auto my-6 border border-slate-800 font-mono text-sm leading-relaxed;
+}
+
+.prose-markdown code {
+  @apply px-1.5 py-0.5 bg-slate-100 dark:bg-dark-800 text-brand-purple dark:text-brand-magenta font-mono rounded text-sm;
+}
+
+.prose-markdown pre code {
+  @apply p-0 bg-transparent text-slate-200 font-mono text-sm;
+}
